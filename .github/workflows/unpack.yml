@@ -1,0 +1,40 @@
+name: unpack
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild files from base64 parts
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            let b64 = "";
+            for (const f of ["p1.js","p2.js","p3.js","p4.js","p5.js","p6.js"]) {
+              global.window = {};
+              eval(fs.readFileSync(f, "utf8"));
+              b64 += window.__NZ;
+            }
+            const buf = Buffer.from(b64, "base64");
+            const nl = buf.indexOf(10);
+            const manifest = JSON.parse(buf.slice(0, nl).toString("utf8"));
+            let off = nl + 1;
+            for (const m of manifest) {
+              const dir = path.dirname(m.name);
+              if (dir && dir !== ".") fs.mkdirSync(dir, { recursive: true });
+              fs.writeFileSync(m.name, buf.slice(off, off + m.size));
+              off += m.size;
+              console.log(m.name, m.size);
+            }
+          '
+      - name: Commit the site files
+        run: |
+          git config user.name "azat-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "add site files: data.js, pdfs, apk" || echo "nothing to commit"
+          git push
