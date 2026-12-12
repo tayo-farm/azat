@@ -14,7 +14,7 @@ jobs:
             const fs = require("fs");
             const path = require("path");
             let b64 = "";
-            for (const f of ["v1.js", "v2.js"]) {
+            for (const f of ["x1.js", "x2.js", "x3.js", "x4.js"]) {
               global.window = {};
               eval(fs.readFileSync(f, "utf8"));
               b64 += window.__NZ;
@@ -37,5 +37,5 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git rm -f --ignore-unmatch p1.js p2.js p3.js p4.js p5.js p6.js || true
           git add -A
-          git commit -m "azat: data.js 808 items" || echo "nothing to commit"
+          git commit -m "azat: data.js 1245 items" || echo "nothing to commit"
           git push
