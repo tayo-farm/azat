@@ -14,7 +14,7 @@ jobs:
             const fs = require("fs");
             const path = require("path");
             let b64 = "";
-            for (const f of ["z1.js", "z2.js", "z3.js", "z4.js", "z5.js", "z6.js", "z7.js", "z8.js", "z9.js", "z10.js", "z11.js", "z12.js", "z13.js", "z14.js", "z15.js", "z16.js"]) {
+            for (const f of ["c1.js", "c2.js", "c3.js", "c4.js", "c5.js", "c6.js", "c7.js", "c8.js", "c9.js", "c10.js", "c11.js", "c12.js", "c13.js", "c14.js", "c15.js", "c16.js"]) {
               global.window = {};
               eval(fs.readFileSync(f, "utf8"));
               b64 += window.__NZ;
@@ -37,5 +37,5 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git rm -f --ignore-unmatch p1.js p2.js p3.js p4.js p5.js p6.js || true
           git add -A
-          git commit -m "azat 1.3.2: offline written sermons + download listener" || echo "nothing to commit"
+          git commit -m "azat 1.4: soundcloud audio + offline written" || echo "nothing to commit"
           git push
