@@ -14,7 +14,7 @@ jobs:
             const fs = require("fs");
             const path = require("path");
             let b64 = "";
-            for (const f of ["q1.js", "q2.js", "q3.js", "q4.js", "q5.js", "q6.js", "q7.js", "q8.js", "q9.js"]) {
+            for (const f of ["r1.js", "r2.js", "r3.js", "r4.js", "r5.js", "r6.js", "r7.js", "r8.js", "r9.js", "r10.js", "r11.js", "r12.js"]) {
               global.window = {};
               eval(fs.readFileSync(f, "utf8"));
               b64 += window.__NZ;
@@ -37,5 +37,5 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git rm -f --ignore-unmatch p1.js p2.js p3.js p4.js p5.js p6.js || true
           git add -A
-          git commit -m "azat 1.2: new data.js, 5 new pdfs, apk" || echo "nothing to commit"
+          git commit -m "azat: add pdfs 09-15" || echo "nothing to commit"
           git push
